@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -13,7 +14,6 @@ body,
 
 body {
   margin: 0;
-
   font-family:
     Inter,
     system-ui,
@@ -21,7 +21,6 @@ body {
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-
   background: #0b0d10;
   color: #f5f5f5;
 }
@@ -36,10 +35,8 @@ textarea {
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
-
   display: flex;
   flex-direction: column;
-
   background:
     radial-gradient(
       circle at top left,
@@ -57,50 +54,39 @@ textarea {
   height: 76px;
   min-height: 76px;
   flex: 0 0 76px;
-
   padding: 0 28px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
-
   border-bottom: 1px solid #252932;
-
   background: rgba(11, 13, 16, 0.9);
 }
 
 .brand {
   display: flex;
   align-items: center;
-
   gap: 12px;
 }
 
 .brand-icon {
   width: 40px;
   height: 40px;
-
   display: grid;
   place-items: center;
-
   border-radius: 12px;
-
   background: #ffffff;
   color: #0b0d10;
-
   font-weight: 800;
   font-size: 18px;
 }
 
 .brand h1 {
   margin: 0;
-
   font-size: 18px;
 }
 
 .brand span {
   color: #8f96a3;
-
   font-size: 12px;
 }
 
@@ -111,11 +97,8 @@ textarea {
 .status {
   display: flex;
   align-items: center;
-
   gap: 8px;
-
   color: #8f96a3;
-
   font-size: 13px;
 }
 
@@ -126,18 +109,13 @@ textarea {
 .status-dot {
   width: 8px;
   height: 8px;
-
   border-radius: 50%;
-
   background: #777;
 }
 
 .status.online .status-dot {
   background: #48d26b;
-
-  box-shadow:
-    0 0 10px
-    rgba(72, 210, 107, 0.7);
+  box-shadow: 0 0 10px rgba(72, 210, 107, 0.7);
 }
 
 /* =========================
@@ -147,14 +125,10 @@ textarea {
 .chat-container {
   width: min(900px, 100%);
   min-height: 0;
-
   margin: 0 auto;
-
   flex: 1 1 auto;
-
   display: flex;
   flex-direction: column;
-
   overflow: hidden;
   padding: 32px 20px 20px;
 }
@@ -162,11 +136,9 @@ textarea {
 .messages {
   flex: 1 1 auto;
   min-height: 0;
-
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-
   padding: 0 4px 30px 0;
   scroll-behavior: auto;
 }
@@ -183,9 +155,7 @@ textarea {
 
 .message-row {
   display: flex;
-
   gap: 14px;
-
   margin-bottom: 26px;
 }
 
@@ -196,17 +166,12 @@ textarea {
 .avatar {
   width: 34px;
   height: 34px;
-
   min-width: 34px;
-
   display: grid;
   place-items: center;
-
   border-radius: 10px;
-
   background: #20242d;
   color: #c8ced8;
-
   font-size: 10px;
   font-weight: 700;
 }
@@ -218,15 +183,12 @@ textarea {
 
 .message {
   max-width: 75%;
-
   min-width: 0;
 }
 
 .message-role {
   margin-bottom: 5px;
-
   color: #8f96a3;
-
   font-size: 11px;
   font-weight: 600;
 }
@@ -241,29 +203,19 @@ textarea {
 
 .message-content {
   position: relative;
-
   padding: 15px 52px 15px 17px;
-
   border: 1px solid #292d36;
-
   border-radius: 14px;
-
   background: #15181e;
-
   color: #e8ebef;
-
   line-height: 1.65;
-
   overflow-wrap: anywhere;
 }
 
 .message-row.user .message-content {
   padding: 13px 16px;
-
   background: #f4f4f4;
-
   color: #111318;
-
   border-color: #f4f4f4;
 }
 
@@ -293,9 +245,7 @@ textarea {
 .markdown-content h4 {
   margin-top: 18px;
   margin-bottom: 10px;
-
   color: #ffffff;
-
   line-height: 1.3;
 }
 
@@ -319,7 +269,6 @@ textarea {
 .markdown-content ol {
   margin-top: 8px;
   margin-bottom: 14px;
-
   padding-left: 24px;
 }
 
@@ -329,7 +278,6 @@ textarea {
 
 .markdown-content strong {
   color: #ffffff;
-
   font-weight: 700;
 }
 
@@ -339,95 +287,68 @@ textarea {
 
 .markdown-content blockquote {
   margin: 12px 0;
-
   padding: 8px 14px;
-
   border-left: 3px solid #5c6472;
-
   background: #101318;
-
   color: #b9c0cb;
 }
 
 .markdown-content code {
   padding: 2px 5px;
-
   border-radius: 5px;
-
   background: #0e1115;
-
   color: #e5e9ef;
-
   font-family:
     "Cascadia Code",
     "Consolas",
     monospace;
-
   font-size: 0.9em;
 }
 
 .markdown-content pre {
   margin: 14px 0;
-
   padding: 14px;
-
   overflow-x: auto;
-
   border: 1px solid #2c313a;
-
   border-radius: 9px;
-
   background: #0b0e12;
 }
 
 .markdown-content pre code {
   padding: 0;
-
   background: transparent;
-
   color: #e6e9ee;
-
   font-size: 13px;
-
   line-height: 1.55;
 }
 
 .markdown-content a {
   color: #9fc4ff;
-
   text-decoration: underline;
 }
 
 .markdown-content hr {
   margin: 18px 0;
-
   border: none;
-
   border-top: 1px solid #30343e;
 }
 
 .markdown-content table {
   width: 100%;
-
   margin: 14px 0;
-
   border-collapse: collapse;
-
   font-size: 13px;
 }
 
 .markdown-content th,
 .markdown-content td {
   padding: 8px 10px;
-
   border: 1px solid #343944;
-
   text-align: left;
 }
 
 .markdown-content th {
   background: #20242d;
-
   color: #ffffff;
 }
 
@@ -437,32 +358,21 @@ textarea {
 
 .copy-button {
   position: absolute;
-
   top: 8px;
   right: 8px;
-
   width: 30px;
   height: 30px;
-
   display: grid;
   place-items: center;
-
   padding: 0;
-
   border: 1px solid #343944;
-
   border-radius: 7px;
-
   background: #1c2027;
   color: #9da4b0;
-
   font-size: 15px;
   line-height: 1;
-
   cursor: pointer;
-
   z-index: 2;
-
   transition:
     background 0.2s,
     color 0.2s,
@@ -472,33 +382,18 @@ textarea {
 
 .copy-button:hover:not(:disabled) {
   background: #292e38;
-
   color: #ffffff;
-
   border-color: #4a505d;
 }
 
 .copy-button:disabled {
   opacity: 0.55;
-
   cursor: default;
 }
 
-/*
- * Keep the copy button visible
- * while the assistant is generating.
- */
 .message-row.assistant .copy-button {
   display: grid;
 }
-
-.message-row.user .copy-button {
-  display: none;
-}
-
-/* =========================
-   USER MESSAGE
-========================= */
 
 .message-row.user .copy-button {
   display: none;
@@ -510,7 +405,6 @@ textarea {
 
 .generating-placeholder {
   color: #777f8c;
-
   font-style: italic;
 }
 
@@ -520,9 +414,7 @@ textarea {
 
 .typing-cursor {
   display: inline-block;
-
   margin-left: 3px;
-
   animation: blink 0.8s infinite;
 }
 
@@ -544,40 +436,27 @@ textarea {
 
 .controls {
   border-top: 1px solid #252932;
-
   padding-top: 18px;
 }
 
 .input-area {
   display: flex;
-
   gap: 10px;
-
   padding: 10px;
-
   border: 1px solid #30343e;
-
   border-radius: 16px;
-
   background: #13161b;
 }
 
 textarea {
   flex: 1;
-
   resize: none;
-
   min-height: 42px;
   max-height: 140px;
-
   padding: 10px;
-
   border: none;
-
   outline: none;
-
   background: transparent;
-
   color: #ffffff;
 }
 
@@ -591,31 +470,22 @@ textarea::placeholder {
 
 .send-button {
   align-self: flex-end;
-
   padding: 10px 18px;
-
   border: none;
-
   border-radius: 10px;
-
   background: #ffffff;
-
   color: #111318;
-
   font-weight: 700;
-
   cursor: pointer;
 }
 
 .send-button:disabled {
   opacity: 0.35;
-
   cursor: not-allowed;
 }
 
 .stop-button {
   background: #ff5f5f;
-
   color: #ffffff;
 }
 
@@ -629,15 +499,10 @@ textarea::placeholder {
 
 .footer-info {
   display: flex;
-
   justify-content: space-between;
-
   margin-top: 10px;
-
   padding: 0 4px;
-
   color: #686f7b;
-
   font-size: 11px;
 }
 
@@ -648,26 +513,18 @@ textarea::placeholder {
 .loading-box {
   display: flex;
   align-items: center;
-
   gap: 10px;
-
   margin: 10px 0 20px 48px;
-
   color: #9da4b0;
-
   font-size: 13px;
 }
 
 .spinner {
   width: 16px;
   height: 16px;
-
   border: 2px solid #343944;
-
   border-top-color: #ffffff;
-
   border-radius: 50%;
-
   animation: spin 0.8s linear infinite;
 }
 
@@ -716,7 +573,6 @@ textarea::placeholder {
 
   .footer-info {
     flex-direction: column;
-
     gap: 4px;
   }
 
@@ -726,7 +582,6 @@ textarea::placeholder {
 
   .markdown-content table {
     display: block;
-
     overflow-x: auto;
   }
 }
@@ -734,6 +589,7 @@ textarea::placeholder {
 /* =========================
    DOCUMENT ATTACHMENTS
 ========================= */
+
 .attachment-list {
   display: flex;
   flex-wrap: wrap;
@@ -803,7 +659,6 @@ textarea::placeholder {
   color: #aeb6c3;
   font-size: 12px;
 }
-
 
 .markdown-content pre.markdown-pre {
   display: block;
@@ -881,9 +736,9 @@ textarea::placeholder {
 }
 
 /* =========================================================
-   ZYRA theme tokens and shared component defaults.
-   The component-level theme overrides are in App.jsx.
+   ZYRA THEME TOKENS
 ========================================================= */
+
 :root[data-zyra-theme="dark"] {
   color-scheme: dark;
   --zyra-page: #0b0d10;
@@ -910,5 +765,23 @@ textarea::placeholder {
   --zyra-border: #d9dee7;
   --zyra-code: #f0f2f5;
   --zyra-control: #ffffff;
+}
+
+/* =========================
+   KATEX MATHEMATICAL EQUATIONS
+========================= */
+
+.markdown-content .katex-display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 16px 0;
+  padding: 8px 4px;
+  text-align: center;
+}
+
+.markdown-content .katex-display > .katex {
+  white-space: nowrap;
 }
 

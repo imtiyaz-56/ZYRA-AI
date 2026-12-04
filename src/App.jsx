@@ -2,6 +2,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
 import mermaid from "mermaid";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -1316,6 +1319,7 @@ function ChatApp({ user, onLogOut }) {
   // COPY AND SHARE
   // ------------------------------------------------
 
+
   async function copyMessage(index) {
     const messageElement = document.querySelector(
       `[data-message-index="${index}"] .markdown-content`
@@ -1330,6 +1334,20 @@ function ChatApp({ user, onLogOut }) {
         .querySelectorAll(".typing-cursor, .generating-placeholder")
         .forEach((element) => element.remove());
 
+      // Preserve rendered KaTeX equations
+      clonedContent.querySelectorAll(".katex").forEach((element) => {
+        element.style.fontFamily =
+          "KaTeX_Main, Times New Roman, serif";
+        element.style.fontSize = "1.1em";
+      });
+
+      clonedContent.querySelectorAll(".katex-display").forEach((element) => {
+        element.style.display = "block";
+        element.style.textAlign = "center";
+        element.style.margin = "12px 0";
+      });
+
+      // Preserve heading formatting
       clonedContent.querySelectorAll("h1").forEach((element) => {
         element.style.fontSize = "22px";
         element.style.fontWeight = "700";
@@ -1392,13 +1410,46 @@ function ChatApp({ user, onLogOut }) {
         element.style.fontFamily = "Consolas, monospace";
       });
 
-      const html = clonedContent.innerHTML;
+      // Include KaTeX stylesheet rules in copied HTML
+      const katexStyles = Array.from(
+        document.querySelectorAll('link[rel="stylesheet"], style')
+      )
+        .filter((element) =>
+          element.textContent.includes(".katex") ||
+          element.href?.includes("katex")
+        )
+        .map((element) => {
+          if (element.tagName === "LINK") {
+            return `<link rel="stylesheet" href="${element.href}">`;
+          }
+          return element.outerHTML;
+        })
+        .join("");
+
+      const html = `
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <meta charset="UTF-8">
+            ${katexStyles}
+          </head>
+          <body>
+            ${clonedContent.outerHTML}
+          </body>
+        </html>
+      `;
+
       const plainText = clonedContent.innerText.trim();
 
       if (!plainText) return;
 
-      const htmlBlob = new Blob([html], { type: "text/html" });
-      const textBlob = new Blob([plainText], { type: "text/plain" });
+      const htmlBlob = new Blob([html], {
+        type: "text/html",
+      });
+
+      const textBlob = new Blob([plainText], {
+        type: "text/plain",
+      });
 
       const clipboardItem = new ClipboardItem({
         "text/html": htmlBlob,
@@ -2637,46 +2688,46 @@ function ChatApp({ user, onLogOut }) {
 
                       <div className="markdown-content">
                         {(message.displayContent ?? message.content) ? (
-                          <ReactMarkdown
-                            remarkPlugins={[remarkGfm]}
-                            components={{
-                              pre: ({ children }) => {
-                                const child = Array.isArray(children)
-                                  ? children.find(
-                                      (item) =>
-                                        item?.type === MermaidDiagram
-                                    )
-                                  : children;
+                         <ReactMarkdown
+                          remarkPlugins={[remarkGfm, remarkMath]}
+                          rehypePlugins={[rehypeKatex]}
+                          components={{
+                            pre: ({ children }) => {
+                              const child = Array.isArray(children)
+                                ? children.find(
+                                    (item) => item?.type === MermaidDiagram
+                                  )
+                                : children;
 
-                                return child?.type === MermaidDiagram ? (
-                                  <>{child}</>
-                                ) : (
-                                  <pre className="markdown-pre">
-                                    {children}
-                                  </pre>
-                                );
-                              },
+                              return child?.type === MermaidDiagram ? (
+                                <>{child}</>
+                              ) : (
+                                <pre className="markdown-pre">
+                                  {children}
+                                </pre>
+                              );
+                            },
 
-                              code: ({ className, children, ...props }) => {
-                                const isMermaid = /language-mermaid/.test(
-                                  className || ""
-                                );
+                            code: ({ className, children, ...props }) => {
+                              const isMermaid = /language-mermaid/.test(
+                                className || ""
+                              );
 
-                                const codeText = String(children).replace(
-                                  /\n$/,
-                                  ""
-                                );
+                              const codeText = String(children).replace(
+                                /\n$/,
+                                ""
+                              );
 
-                                return isMermaid ? (
-                                  <MermaidDiagram chart={codeText} />
-                                ) : (
-                                  <code className={className} {...props}>
-                                    {children}
-                                  </code>
-                                );
-                              },
-                            }}
-                          >
+                              return isMermaid ? (
+                                <MermaidDiagram chart={codeText} />
+                              ) : (
+                                <code className={className} {...props}>
+                                  {children}
+                                </code>
+                              );
+                            },
+                          }}
+                        >
                             {message.displayContent ?? message.content}
                           </ReactMarkdown>
                         ) : message.role === "assistant" ? (
