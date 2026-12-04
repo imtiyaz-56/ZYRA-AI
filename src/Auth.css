@@ -1,0 +1,280 @@
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: #0b0d10;
+  color: #f5f5f5;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 36px;
+  background: #14171c;
+  border: 1px solid #292e36;
+  border-radius: 16px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.auth-logo {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0b0d10;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.auth-brand h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.auth-brand span {
+  align-self: flex-end;
+  margin-bottom: 3px;
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.auth-card h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 25px;
+}
+
+.auth-description {
+  margin: 0 0 28px;
+  color: #9ca3af;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-card label {
+  margin-top: 8px;
+  color: #d1d5db;
+  font-size: 13px;
+}
+
+.auth-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #343a44;
+  border-radius: 8px;
+  outline: none;
+  background: #0d1015;
+  color: #fff;
+  font-size: 14px;
+}
+
+.auth-card input:focus {
+  border-color: #858585;
+}
+
+.auth-card input:focus-visible {
+  border-color: #8aa9dc;
+  outline: 2px solid rgba(138, 169, 220, 0.2);
+  outline-offset: 2px;
+}
+
+.auth-card form > button {
+  margin-top: 16px;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #111;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-card form > button:hover {
+  background: #dedede;
+}
+
+.auth-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error,
+.auth-notice {
+  padding: 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-error {
+  background: #3a171b;
+  color: #ffb4b4;
+}
+
+.auth-notice {
+  background: #173222;
+  color: #a8e6bb;
+}
+
+.auth-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 25px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.auth-switch button {
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-switch button:hover {
+  text-decoration: underline;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #888;
+  font-size: 12px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #333;
+}
+
+.google-signin-button,
+.github-signin-button {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.google-signin-button {
+  border: 1px solid #555;
+  background: #fff;
+  color: #222;
+}
+
+.google-signin-button:hover {
+  background: #eee;
+}
+
+.github-signin-button {
+  margin-top: 10px;
+  border: 1px solid #555;
+  background: #24292f;
+  color: #fff;
+}
+
+.github-signin-button:hover {
+  background: #343a40;
+}
+
+.google-signin-button svg,
+.github-signin-button svg {
+  flex-shrink: 0;
+}
+
+.google-signin-button:disabled,
+.github-signin-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Forgot password */
+
+.forgot-password {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.forgot-password button {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #b7c5dc;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.forgot-password button:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Keyboard accessibility */
+
+.auth-card button:focus-visible {
+  outline: 2px solid #8aa9dc;
+  outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+  .auth-page {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .auth-card {
+    max-height: calc(100vh - 32px);
+    padding: 26px 20px;
+  }
+}

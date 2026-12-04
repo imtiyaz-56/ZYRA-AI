@@ -1,0 +1,23 @@
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+
+[dev]
+  targetPort = 2563
+  port = 8888
+
+# Send chat requests to the Gemini Netlify Function
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+
+# Support React application routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
